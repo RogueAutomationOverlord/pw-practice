@@ -1,19 +1,15 @@
+// tests/cart.spec.ts
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../Pages/LoginPage';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
 
-test('valid user lands on the products page', async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await loginPage.login('standard_user', 'secret_sauce');
+test('adding a product updates the cart badge', async ({ page }) => {
+    const login = new LoginPage(page);
+    const inventory = new InventoryPage(page);
 
-    await expect(page).toHaveURL(/inventory/);
-    await expect(page.getByTestId('title')).toHaveText('Products');
-});
-test('wrong password shows an error', async ({ page }) => {
-    await page.goto('/');
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('wrong');
-    await page.getByRole('button', { name: 'Login' }).click();
+    await login.goto();
+    await login.login('standard_user', 'secret_sauce');
+    await inventory.addToCart('Sauce Labs Backpack');
 
-    await expect(page.getByTestId('error')).toContainText('do not match');
+    await expect(inventory.cartBadge).toHaveText('1');
 });
