@@ -1,5 +1,7 @@
 import { test, expect } from '../fixtures';
 
+test.use({ storageState: { cookies: [], origins: [] } });   // empty cookies = logged out
+
 test('valid user lands on the products page', async ({ loginPage, page }) => {
   await loginPage.login('standard_user', 'secret_sauce');
 

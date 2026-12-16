@@ -3,22 +3,22 @@ import { LoginPage } from '../Pages/LoginPage';
 import { InventoryPage } from '../Pages/InventoryPage';
 
 type MyFixtures = {
-  loginPage: LoginPage;
-  inventoryPage: InventoryPage;
+    loginPage: LoginPage;
+    inventoryPage: InventoryPage;
 };
 
 export const test = base.extend<MyFixtures>({
-  loginPage: async ({ page }, use) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.goto();
-    await use(loginPage);
-  },
+    loginPage: async ({ page }, use) => {
+        const loginPage = new LoginPage(page);
+        await loginPage.goto();
+        await use(loginPage);
+    },
 
-  // This fixture asks for another fixture: loginPage.
-  inventoryPage: async ({ loginPage, page }, use) => {
-    await loginPage.login('standard_user', 'secret_sauce');
-    await use(new InventoryPage(page));
-  },
+    // This fixture asks for another fixture: loginPage.
+    inventoryPage: async ({ page }, use) => {
+        await page.goto('/inventory.html');   // already logged in, thanks to storageState
+        await use(new InventoryPage(page));
+    },
 });
 
 export { expect };  
