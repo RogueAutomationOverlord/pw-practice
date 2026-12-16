@@ -1,19 +1,11 @@
-import { type Page, type Locator } from '@playwright/test';
+import { test, expect } from '../fixtures';
+import { InventoryPage } from '../Pages/InventoryPage';
 
-export class InventoryPage {
-  readonly title: Locator;
-  readonly cartBadge: Locator;
+test('adding a product updates the cart badge', async ({ loginPage, page }) => {
+  const inventory = new InventoryPage(page);
 
-  constructor(private readonly page: Page) {
-    this.title = page.getByTestId('title');
-    this.cartBadge = page.getByTestId('shopping-cart-badge');
-  }
+  await loginPage.login('standard_user', 'secret_sauce');
+  await inventory.addToCart('Sauce Labs Backpack');
 
-  async addToCart(productName: string) {
-    await this.page
-      .getByTestId('inventory-item')
-      .filter({ hasText: productName })
-      .getByRole('button', { name: 'Add to cart' })
-      .click();
-  }
-}
+  await expect(inventory.cartBadge).toHaveText('1');
+});

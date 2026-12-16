@@ -1,25 +1,14 @@
-import { type Page, type Locator } from '@playwright/test';
+import { test, expect } from '../fixtures';
 
-export class LoginPage {
-  readonly username: Locator;
-  readonly password: Locator;
-  readonly loginButton: Locator;
-  readonly error: Locator;
+test('valid user lands on the products page', async ({ loginPage, page }) => {
+    await loginPage.login('standard_user', 'secret_sauce');
 
-  constructor(private readonly page: Page) {
-    this.username = page.getByPlaceholder('Username');
-    this.password = page.getByPlaceholder('Password');
-    this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.error = page.getByTestId('error');
-  }
+    await expect(page).toHaveURL(/inventory/);
+    await expect(page.getByTestId('title')).toHaveText('Products');
+});
 
-  async goto() {
-    await this.page.goto('/');
-  }
+test('wrong password shows an error', async ({ loginPage }) => {
+    await loginPage.login('standard_user', 'wrong');
 
-  async login(user: string, pass: string) {
-    await this.username.fill(user);
-    await this.password.fill(pass);
-    await this.loginButton.click();
-  }
-}
+    await expect(loginPage.error).toContainText('do not match');
+});
