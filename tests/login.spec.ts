@@ -10,10 +10,9 @@ test('valid user lands on the products page', async ({ page }) => {
     await expect(page.getByTestId('title')).toHaveText('Products');
 });
 test('wrong password shows an error', async ({ page }) => {
-    await page.goto('/');
-    await page.getByPlaceholder('Username').fill('standard_user');
-    await page.getByPlaceholder('Password').fill('wrong');
-    await page.getByRole('button', { name: 'Login' }).click();
+    const loginPage = new LoginPage(page);
+    await loginPage.goto();
+    await loginPage.login('standard_user', 'wrong');
 
-    await expect(page.getByTestId('error')).toContainText('do not match');
+    await expect(loginPage.error).toContainText('do not match');
 });

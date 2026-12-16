@@ -1,4 +1,3 @@
-// pages/InventoryPage.ts
 import { type Page, type Locator } from '@playwright/test';
 
 export class InventoryPage {

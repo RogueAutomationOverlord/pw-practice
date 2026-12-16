@@ -1,7 +1,7 @@
-// tests/cart.spec.ts
+
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
+import { LoginPage } from '../Pages/LoginPage';
+import { InventoryPage } from '../Pages/InventoryPage';
 
 test('adding a product updates the cart badge', async ({ page }) => {
     const login = new LoginPage(page);
