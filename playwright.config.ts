@@ -37,22 +37,27 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-      { name: 'setup', testMatch: /.*\.setup\.ts/ },
-  {
-    name: 'chromium',
-    use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
-    dependencies: ['setup'],
-  },
-  {
-    name: 'firefox',
-    use: { ...devices['Desktop Firefox'], storageState: 'playwright/.auth/user.json' },
-    dependencies: ['setup'],
-  },
-  {
-    name: 'webkit',
-    use: { ...devices['Desktop Safari'], storageState: 'playwright/.auth/user.json' },
-    dependencies: ['setup'],
-  },
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/user.json' },
+      dependencies: ['setup'],
+    },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'], storageState: 'playwright/.auth/user.json' },
+      dependencies: ['setup'],
+    },
+    {
+      name: 'webkit',
+      use: { ...devices['Desktop Safari'], storageState: 'playwright/.auth/user.json' },
+      dependencies: ['setup'],
+    },
+    {
+      name: 'api',
+      testDir: './api-tests',
+      use: { baseURL: 'https://jsonplaceholder.typicode.com' },
+    },
 
     /* Test against mobile viewports. */
     // {
